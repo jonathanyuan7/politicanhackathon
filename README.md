@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CivicMap (MVP)
+Nonpartisan, citation-first political literacy app.
 
-## Getting Started
+## Mission
+Provide grounded, citation-rich summaries of U.S. policies, bills, votes, crime metrics, funding data, and politician positions.
 
-First, run the development server:
+## Core Principles
+- **No sources → no claim**: Every assertion is backed by retrievable, timestamped sources
+- **Neutral tone**: No persuasion, endorsements, or voting advice
+- **Show staleness**: Include as_of dates for time-sensitive metrics
+- **Mark contradictions**: When credible sources disagree, show both and label as "contested"
 
+## Setup
+
+1. Install dependencies:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set up environment variables:
+```bash
+cp .env.example .env
+# Fill in your API keys
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up the database:
+```bash
+npm run db:push
+npm run db:seed
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Start the development server:
+```bash
+npm run dev
+```
 
-## Learn More
+## ETL (Extract, Transform, Load)
 
-To learn more about Next.js, take a look at the following resources:
+Run all ETL processes:
+```bash
+npm run etl:all
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Watch for changes and re-run ETL:
+```bash
+npm run etl:watch
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## API Endpoints
 
-## Deploy on Vercel
+- `GET /api/members` - Get congressional members
+- `GET /api/bills` - Get bills
+- `GET /api/votes` - Get roll call votes
+- `GET /api/funding` - Get contribution data
+- `GET /api/crime` - Get crime metrics
+- `POST /api/search` - Search with RAG
+- `POST /api/debate` - Run AI debate
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Features
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Congressional Map (`/map`)
+- View members by state and chamber
+- Committee assignments
+- Voting records
+
+### Bill Tracker (`/bill/[id]`)
+- Bill timeline and status
+- Vote information
+- "Ask why" analysis
+
+### Debate Simulator (`/debate`)
+- AI-powered debates between political personas
+- Source-backed claims
+- Neutral summaries
+
+## Data Sources (MVP)
+- Congress.gov / ProPublica (bills, actions, rolls)
+- FEC (OpenFEC) - campaign finance
+- Voteview (DW-NOMINATE) - ideology scores
+- FBI CDE/NIBRS - crime data
+- CDC WISQARS - mortality data
+
+## Tech Stack
+- Next.js 15 with TypeScript
+- Prisma with PostgreSQL
+- pgvector for embeddings
+- OpenAI for LLM integration
+- Tailwind CSS for styling
